@@ -1,0 +1,67 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from transformers.training_args import log_levels
+
+
+class Settings(BaseSettings):
+    """
+    后端中控配置信息, 从.env或者环境变量中加载数据
+    """
+
+    # 项目基础配置
+    env: str = "development"
+    log_level: str = "INFO"
+
+    # 数据库相关配置
+    sqlalchemy_database_uri: str = (
+        "postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/manus"
+    )
+
+    # 是否打印SQL语句
+    sqlalchemy_echo: bool = False
+
+    # redis相关配置
+    redis_host: str = "127.0.0.1"
+    redis_port: int = 6379
+    redis_db: int = 0
+    redis_password: str | None = None
+
+    # 对象存储相关配置
+    # 存储提供商: cos(腾讯云) | rustfs(RustFS/S3兼容)
+    storage_provider: str = "cos"
+
+    # COS腾讯云对象存储相关配置
+    cos_secret_id: str = ""
+    cos_secret_key: str = ""
+    cos_region: str = ""
+    cos_scheme: str = "https"
+    cos_bucket: str = ""
+    cos_domain: str = ""
+
+    # RustFS / S3兼容对象存储相关配置
+    rustfs_endpoint: str = "http://127.0.0.1:9000"
+    rustfs_access_key: str = ""
+    rustfs_secret_key: str = ""
+    rustfs_bucket: str = "manus"
+    rustfs_region: str = "us-east-1"
+
+    # 使用pyydantic v2的写法
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """
+    获取当前项目的配置信息, 并对内容进行缓存, 避免重复读取
+    """
+    return Settings()
+
+
+if __name__ == "__main__":
+    settings = Settings()
+    print(settings)
