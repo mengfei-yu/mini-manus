@@ -28,7 +28,7 @@ class Postgres:
             # 创建异步引擎
             logger.info("正在初始化数据库连接...")
             self._engine = create_async_engine(
-                self._settings.salalchemy_database_uri,
+                self._settings.sqlalchemy_database_uri,
                 echo=self._settings.sqlalchemy_echo,
                 # future=True,
             )

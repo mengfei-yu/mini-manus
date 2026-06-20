@@ -43,7 +43,7 @@ class RedisClient:
         """关闭redis客户端"""
         # 判断客户端是否存在, 如果存在则关闭并设置None
         if self._client is not None:
-            await self._client.close()
+            await self._client.aclose()
             self._client = None
             logger.info("Redis客户端已关闭")
         else:

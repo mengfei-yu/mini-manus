@@ -1,7 +1,6 @@
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from transformers.training_args import log_levels
 
 
 class Settings(BaseSettings):
